@@ -1,0 +1,129 @@
+:root {
+  color-scheme: light;
+  --purple: #542184;
+  --purple-dark: #351252;
+  --paper: #fff;
+  --background: #f5f2f8;
+  --text: #28232d;
+  --muted: #716b78;
+  --border: #e7e0ec;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Tahoma, Arial, sans-serif;
+  line-height: 1.9;
+}
+
+.site-header {
+  padding: 28px 16px;
+  background: var(--purple);
+  color: white;
+  text-align: center;
+}
+
+.site-title {
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.site-header p { margin: 4px 0 0; color: #eee3f8; }
+
+.container {
+  width: min(900px, calc(100% - 32px));
+  min-height: 65vh;
+  margin: 32px auto;
+}
+
+.novel-card,
+.reader,
+.empty-state {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 4px 18px #24132d0d;
+}
+
+.novel-card { margin-bottom: 16px; }
+
+.novel-card h2,
+.reader h1 {
+  margin-top: 0;
+  color: var(--purple-dark);
+}
+
+.description { color: var(--muted); }
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--purple);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover { background: var(--purple-dark); }
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #d5b5f3;
+  outline-offset: 3px;
+}
+
+.back-button {
+  margin-bottom: 18px;
+  background: #eee8f3;
+  color: var(--purple-dark);
+}
+
+.back-button:hover { background: #e3d8ed; }
+
+.reader-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+}
+
+.chapter-list {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.chapter-button {
+  width: 100%;
+  background: #f1ebf6;
+  color: var(--purple-dark);
+  text-align: right;
+}
+
+.chapter-button.active {
+  background: var(--purple);
+  color: white;
+}
+
+.chapter-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  padding: 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .reader-layout { grid-template-columns: 1fr; }
+  .chapter-list { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+  .novel-card, .reader, .empty-state { padding: 18px; }
+}
